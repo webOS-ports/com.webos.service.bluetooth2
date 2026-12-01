@@ -73,6 +73,7 @@ public:
 	void displayPairingSecret(const std::string &address, const std::string &pin);
 	void displayPairingSecret(const std::string &address, BluetoothPasskey passkey);
 	void displayPairingConfirmation(const std::string &address, BluetoothPasskey passkey);
+	void requestPairingAuthorization(const std::string &address);
 	void pairingCanceled();
 	void abortPairing(bool incoming);
 	void leConnectionRequest(const std::string &address, bool state);
@@ -95,6 +96,8 @@ public:
 	bool getDiscoveredDeviceStatus(LS::Message &request, pbnjson::JValue &requestObj);
 	bool getDeviceStatus(LS::Message &request, pbnjson::JValue &requestObj);
 	bool setDeviceState(LS::Message &request, pbnjson::JValue &requestObj);
+	bool connectDevice(LS::Message &request, pbnjson::JValue &requestObj);
+	bool disconnectDevice(LS::Message &request, pbnjson::JValue &requestObj);
 
 	void handleStatePropertiesSet(BluetoothPropertiesList properties, LS::Message &request, BluetoothError error);
 	void handleDeviceStatePropertiesSet(BluetoothPropertiesList properties, const std::string &deviceAddress, LS::Message &request, BluetoothError error);
